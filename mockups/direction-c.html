@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shattered Stars — Direction C</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: var(--bg-void); }
+
+  nav.top {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--title-grid);
+  }
+  nav.top a {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--title-idle);
+    text-decoration: none;
+  }
+  nav.top a:hover { color: var(--title-accent); }
+
+  .column {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+    text-align: center;
+  }
+
+  .column img.logo {
+    width: min(480px, 90%);
+    mix-blend-mode: screen;
+    background: #000;
+    margin-bottom: 8px;
+  }
+
+  .tagline {
+    font-size: 16px;
+    color: var(--title-hover);
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+
+  .shot { border-radius: 6px; overflow: hidden; border: 1px solid var(--title-grid); margin-bottom: 40px; }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  .cta { margin-bottom: 56px; }
+
+  .features {
+    text-align: left;
+    list-style: none;
+    margin: 0 0 56px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .features li { font-size: 14px; padding-left: 20px; position: relative; }
+  .features li::before { content: '▸'; position: absolute; left: 0; color: var(--title-accent); }
+  .features b { color: var(--title-hover); }
+
+  .ships {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 8px;
+  }
+  .ship { text-align: center; }
+  .ship img { width: 72px; height: 72px; object-fit: contain; }
+  .ship span { display: block; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 0.1em; margin-top: 8px; text-transform: uppercase; }
+
+  footer {
+    text-align: center;
+    padding: 32px 20px 48px;
+    font-size: 13px;
+    color: var(--title-idle);
+    border-top: 1px solid var(--title-grid);
+  }
+  footer .links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 14px; }
+  footer a { color: var(--title-idle); text-decoration: none; }
+  footer a:hover { color: var(--title-accent); }
+</style>
+</head>
+<body>
+<div class="mockup-label">DIRECTION C — Lean Brochure</div>
+
+<nav class="top">
+  <a href="how-to-play.html">How to Play</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="support.html">Support</a>
+</nav>
+
+<div class="column">
+  <img class="logo" src="../images/title_text.jpg" alt="Shattered Stars">
+  <p class="tagline">Turn-based hex-grid strategy in space. Outmanoeuvre five AI rivals, build your fleet, and claim the galaxy.</p>
+
+  <div class="cta">
+    <a class="hex-tag primary" href="#"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Play Now — Free</span></a>
+  </div>
+
+  <div class="shot">
+    <img src="../images/how-to-play/tile_types.png" alt="Gameplay screenshot">
+  </div>
+
+  <ul class="features">
+    <li><b>Hex-grid strategy</b> on a zoomable, pannable space map</li>
+    <li><b>Five AI opponents</b> across three difficulty levels</li>
+    <li><b>Three map sizes</b>, from a quick skirmish to a sprawling campaign</li>
+    <li><b>Sector economy</b> — earn credits, buy ships, manage upkeep</li>
+    <li><b>Custom Map Editor</b> — build, save, export, share</li>
+    <li><b>Play anywhere</b> — desktop, tablet, or phone, with a colour blindness mode</li>
+  </ul>
+
+  <div class="ships">
+    <div class="ship"><img src="../images/units/unit_frigate.png" alt="Frigate"><span>Frigate</span></div>
+    <div class="ship"><img src="../images/units/unit_destroyer.png" alt="Destroyer"><span>Destroyer</span></div>
+    <div class="ship"><img src="../images/units/unit_battleship.png" alt="Battleship"><span>Battleship</span></div>
+  </div>
+</div>
+
+<footer>
+  Shattered Stars — a free browser-based strategy game.
+  <div class="links">
+    <a href="how-to-play.html">How to Play</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="credits.html">Credits</a>
+    <a href="support.html">Support</a>
+  </div>
+</footer>
+</body>
+</html>

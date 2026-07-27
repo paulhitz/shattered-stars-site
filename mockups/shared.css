@@ -1,0 +1,113 @@
+/* Shared design tokens — copied verbatim from the game's src/hud/hud.css (:root block,
+   lines ~3299-3306) so the brochure site's palette matches the title screen exactly. */
+
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../fonts/orbitron-latin.woff2') format('woff2');
+}
+
+:root {
+  --title-idle: #c8d8e4;
+  --title-hover: #eaf7ff;
+  --title-accent: #5fd0ee;
+  --title-grid: rgba(150, 205, 230, 0.28);
+  --title-panel: rgba(6, 14, 22, 0.55);
+  --title-panel-solid: rgba(6, 14, 22, 0.90);
+  --bg-void: #05070c;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-void);
+  color: var(--title-idle);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .heading {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--title-idle);
+}
+
+a { color: var(--title-accent); }
+
+/* Shared hex-tag button, lifted from .title-menu-item in hud.css (lines ~3331-3379) */
+.hex-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 28px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: clamp(13px, 1.6vw, 16px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--title-idle);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, filter 0.2s ease;
+}
+.hex-tag .hex-border {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  background: var(--title-grid);
+  transition: background 0.2s ease;
+  z-index: 0;
+}
+.hex-tag .hex-fill {
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%);
+  background: var(--title-panel);
+  z-index: 1;
+}
+.hex-tag .label { position: relative; z-index: 2; }
+.hex-tag:hover { color: var(--title-hover); }
+.hex-tag:hover .hex-border { background: var(--title-accent); }
+.hex-tag:hover { filter: drop-shadow(0 0 8px var(--title-accent)); }
+.hex-tag.primary .hex-fill { background: rgba(95, 208, 238, 0.16); }
+.hex-tag.primary .hex-border { background: var(--title-accent); }
+
+/* Reading panel, matching How To Play's translucent dark panel treatment */
+.panel {
+  background: var(--title-panel-solid);
+  border: 1px solid var(--title-grid);
+  border-radius: 6px;
+  padding: 32px clamp(20px, 5vw, 56px);
+}
+
+section.rule::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: var(--title-accent);
+  margin-bottom: 12px;
+}
+
+.mockup-label {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 999;
+  background: #000;
+  color: #5fd0ee;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--title-accent);
+  border-radius: 4px;
+}

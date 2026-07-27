@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shattered Stars — Direction B</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body {
+    background-image: url('../images/title_image.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(5,7,12,0.82);
+    z-index: -1;
+  }
+
+  /* ---- Slim persistent top bar ---- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px clamp(16px, 4vw, 40px);
+    background: var(--title-panel-solid);
+    border-bottom: 1px solid var(--title-grid);
+    backdrop-filter: blur(4px);
+  }
+  .topbar .brand {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.14em;
+    color: var(--title-hover);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .topbar nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .topbar .hex-tag { padding: 8px 16px; font-size: 12px; }
+
+  .console {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ---- HUD-style grid of panels ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .panel { margin: 0; }
+  .panel h2 {
+    font-size: 14px;
+    color: var(--title-accent);
+    margin: 0 0 4px;
+  }
+  .panel .sub { font-size: 12px; color: var(--title-idle); opacity: 0.75; margin: 0 0 16px; }
+
+  .cell-hero { grid-column: span 12; padding: 0; overflow: hidden; }
+  .cell-hero img { display: block; width: 100%; height: auto; }
+  .cell-hero .overlay {
+    position: relative;
+    margin-top: -140px;
+    padding: 20px clamp(16px,4vw,40px);
+    background: linear-gradient(to top, rgba(5,7,12,0.95), transparent);
+  }
+  .cell-hero .overlay img.logo { width: min(420px, 60vw); mix-blend-mode: screen; }
+  .cell-hero .overlay p { font-size: 14px; max-width: 480px; }
+
+  .cell-features { grid-column: span 7; }
+  .cell-ships { grid-column: span 5; }
+  .cell-stats { grid-column: span 12; }
+
+  @media (max-width: 800px) {
+    .cell-features, .cell-ships, .cell-stats { grid-column: span 12; }
+  }
+
+  .feature-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .feature-list li { font-size: 13px; padding-left: 14px; position: relative; }
+  .feature-list li::before { content: '▸'; position: absolute; left: 0; color: var(--title-accent); }
+
+  .ships-grid { display: flex; justify-content: space-around; }
+  .ship { text-align: center; }
+  .ship img { width: 64px; height: 64px; object-fit: contain; }
+  .ship span { display: block; font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 0.1em; margin-top: 6px; text-transform: uppercase; }
+
+  .stat-strip { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; text-align: center; }
+  .stat-strip .stat b { display: block; font-family: 'Orbitron', sans-serif; font-size: 22px; color: var(--title-hover); }
+  .stat-strip .stat span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--title-idle); opacity: 0.8; }
+
+  .cta-row { text-align: center; margin: 32px 0 8px; }
+
+  footer { text-align: center; padding: 24px; font-size: 12px; color: var(--title-idle); opacity: 0.8; }
+  footer a { color: var(--title-idle); }
+</style>
+</head>
+<body>
+<div class="mockup-label">DIRECTION B — HUD Console</div>
+
+<div class="topbar">
+  <span class="brand">SHATTERED STARS</span>
+  <nav>
+    <a class="hex-tag" href="how-to-play.html"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">How to Play</span></a>
+    <a class="hex-tag" href="support.html"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Support</span></a>
+    <a class="hex-tag" href="privacy.html"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Privacy</span></a>
+    <a class="hex-tag primary" href="#"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Play Now</span></a>
+  </nav>
+</div>
+
+<div class="console">
+  <div class="grid">
+
+    <div class="panel cell-hero">
+      <img src="../images/how-to-play/tile_types.png" alt="Gameplay screenshot">
+      <div class="overlay">
+        <img class="logo" src="../images/title_text.jpg" alt="Shattered Stars">
+        <p>Turn-based hex-grid strategy in space. Outmanoeuvre five AI rivals, build your fleet, and claim the galaxy.</p>
+      </div>
+    </div>
+
+    <div class="panel cell-features rule">
+      <h2>Systems Online</h2>
+      <p class="sub">Everything the campaign log tracks</p>
+      <ul class="feature-list">
+        <li>Zoomable hex-grid map</li>
+        <li>Five AI opponents, 3 difficulties</li>
+        <li>Small / medium / large maps</li>
+        <li>Per-sector credit economy</li>
+        <li>Custom map editor</li>
+        <li>Live mini-map</li>
+        <li>Desktop, tablet &amp; phone</li>
+        <li>Colour blindness mode</li>
+      </ul>
+    </div>
+
+    <div class="panel cell-ships rule">
+      <h2>Fleet Roster</h2>
+      <p class="sub">Three classes, three tradeoffs</p>
+      <div class="ships-grid">
+        <div class="ship"><img src="../images/units/unit_frigate.png" alt="Frigate"><span>Frigate</span></div>
+        <div class="ship"><img src="../images/units/unit_destroyer.png" alt="Destroyer"><span>Destroyer</span></div>
+        <div class="ship"><img src="../images/units/unit_battleship.png" alt="Battleship"><span>Battleship</span></div>
+      </div>
+    </div>
+
+    <div class="panel cell-stats rule">
+      <h2>At a Glance</h2>
+      <div class="stat-strip">
+        <div class="stat"><b>3</b><span>Map Sizes</span></div>
+        <div class="stat"><b>5</b><span>AI Rivals</span></div>
+        <div class="stat"><b>3</b><span>Ship Classes</span></div>
+        <div class="stat"><b>3</b><span>Difficulty Levels</span></div>
+        <div class="stat"><b>∞</b><span>Custom Maps</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cta-row">
+    <a class="hex-tag primary" href="#"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Play Shattered Stars</span></a>
+  </div>
+</div>
+
+<footer>
+  <a href="how-to-play.html">How to Play</a> ·
+  <a href="privacy.html">Privacy</a> ·
+  <a href="terms.html">Terms</a> ·
+  <a href="credits.html">Credits</a> ·
+  <a href="support.html">Support</a>
+</footer>
+</body>
+</html>

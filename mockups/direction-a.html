@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shattered Stars — Direction A</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .mockup-label { background: #000; }
+
+  /* ---- Hero: reproduces the actual title screen ---- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 60px;
+    background-image: url('../images/title_image.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(5,7,12,0) 40%, rgba(5,7,12,0.85) 100%);
+    pointer-events: none;
+  }
+  .hero-logo {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 86vw);
+    margin-bottom: 48px;
+    mix-blend-mode: screen;
+  }
+  .hero-tagline {
+    position: relative;
+    z-index: 2;
+    font-family: system-ui, sans-serif;
+    color: var(--title-hover);
+    font-size: clamp(15px, 2.2vw, 20px);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 0 32px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+  .hero-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--title-grid);
+    border-bottom: 1px solid var(--title-grid);
+  }
+
+  /* ---- Body sections over fixed starfield ---- */
+  .starfield {
+    background-image: url('../images/title_image.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center 80%;
+  }
+  .content-wrap {
+    background: linear-gradient(rgba(5,7,12,0.88), rgba(5,7,12,0.96));
+    padding: 80px 20px 100px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .screenshot-panel {
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 56px;
+  }
+  .screenshot-panel img { display: block; width: 100%; height: auto; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+  .feature-card { padding: 24px; }
+  .feature-card h3 { font-size: 15px; margin: 0 0 10px; color: var(--title-accent); }
+  .feature-card p { margin: 0; font-size: 14px; color: var(--title-idle); }
+
+  .ships-row {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .ship { text-align: center; }
+  .ship img { width: 96px; height: 96px; object-fit: contain; }
+  .ship span { display: block; font-family: 'Orbitron', sans-serif; letter-spacing: 0.1em; font-size: 12px; margin-top: 8px; text-transform: uppercase; }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+    color: var(--title-idle);
+  }
+  footer .links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 12px; }
+  footer a { color: var(--title-idle); text-decoration: none; }
+  footer a:hover { color: var(--title-accent); }
+
+  @media (max-width: 600px) {
+    .hero-nav { flex-direction: column; border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="mockup-label">DIRECTION A — Title Screen</div>
+
+<div class="hero">
+  <img class="hero-logo" src="../images/title_text.jpg" alt="Shattered Stars">
+  <p class="hero-tagline">Turn-based hex-grid strategy in space. Outmanoeuvre five AI rivals, build your fleet, and claim the galaxy.</p>
+  <nav class="hero-nav">
+    <a class="hex-tag primary" href="#"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Play Now</span></a>
+    <a class="hex-tag" href="how-to-play.html"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">How to Play</span></a>
+    <a class="hex-tag" href="support.html"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Support</span></a>
+    <a class="hex-tag" href="privacy.html"><span class="hex-border"></span><span class="hex-fill"></span><span class="label">Privacy</span></a>
+  </nav>
+</div>
+
+<div class="starfield">
+<div class="content-wrap">
+<div class="container">
+
+  <div class="panel screenshot-panel">
+    <img src="../images/how-to-play/tile_types.png" alt="Gameplay screenshot">
+  </div>
+
+  <div class="features">
+    <div class="panel feature-card rule"><h3>Hex-Grid Strategy</h3><p>A zoomable, pannable space map. Every tile matters.</p></div>
+    <div class="panel feature-card rule"><h3>Five AI Rivals</h3><p>Three difficulty levels, each with a distinct personality.</p></div>
+    <div class="panel feature-card rule"><h3>Sector Economy</h3><p>Earn credits per tile, buy ships, manage maintenance. Try not to go broke.</p></div>
+    <div class="panel feature-card rule"><h3>Custom Map Editor</h3><p>Build your own battlefields. Save, export, import, share.</p></div>
+    <div class="panel feature-card rule"><h3>Play Anywhere</h3><p>Desktop, tablet, or phone — with a colour blindness mode included.</p></div>
+    <div class="panel feature-card rule"><h3>Three Ship Classes</h3><p>Frigate, Destroyer, Battleship. Each a distinct tradeoff.</p></div>
+  </div>
+
+  <div class="ships-row">
+    <div class="ship"><img src="../images/units/unit_frigate.png" alt="Frigate"><span>Frigate</span></div>
+    <div class="ship"><img src="../images/units/unit_destroyer.png" alt="Destroyer"><span>Destroyer</span></div>
+    <div class="ship"><img src="../images/units/unit_battleship.png" alt="Battleship"><span>Battleship</span></div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<footer>
+  Shattered Stars — a free browser-based strategy game.
+  <div class="links">
+    <a href="how-to-play.html">How to Play</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="credits.html">Credits</a>
+    <a href="support.html">Support</a>
+  </div>
+</footer>
+</body>
+</html>

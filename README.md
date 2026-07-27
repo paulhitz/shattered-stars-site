@@ -3,7 +3,10 @@
 The public marketing/brochure site for [Shattered Stars](https://github.com/paulhitz/shattered-stars),
 hosted via GitHub Pages. Plain HTML/CSS, no build step, no dependencies.
 
-Live at: `https://paulhitz.github.io/shattered-stars-site/` (once Pages is enabled on this repo).
+Live at: `https://paulhitz.com/shattered-stars-site/`. GitHub Pages is enabled (source: `main`,
+HTTPS enforced) — the `github.io` URL for this repo now 301-redirects to that address, because
+`paulhitz.github.io` has a custom domain configured and GitHub Pages applies it to every
+project site under the account automatically.
 
 ## Why this exists
 
@@ -19,11 +22,12 @@ privacy policy and a support contact before a submission can be approved. This s
 
 ## Before submitting to an app store
 
-Two placeholders need real values — search the repo for them:
+One placeholder still needs a real value — search the repo for it:
 
-1. **Support email** — `support@shattered-stars.example` appears in `privacy.html`,
-   `support.html`, and `terms.html`. Replace with a real, monitored address.
-2. **Governing law jurisdiction** — `[JURISDICTION]` in `terms.html`. Fill in a country/state.
+- **Support email** — `support@shattered-stars.example` appears in `privacy.html`,
+  `support.html`, and `terms.html`. Replace with a real, monitored address.
+
+(The Terms of Use governing-law clause is filled in — Ireland.)
 
 Both Apple's "Data Not Collected" privacy label and Google Play's "No data collected" Data
 safety declaration match what `privacy.html` describes — the game has no accounts, no
@@ -40,7 +44,10 @@ terms.html               Terms of use
 credits.html              Asset attribution
 css/site.css               Shared stylesheet (design tokens, layout, panels)
 fonts/orbitron-latin.woff2
-images/                    Copied from the game's public/images
+favicon.ico
+images/                    Wordmark, unit art, and How To Play screenshots copied from the
+                           game's public/images; a few (e.g. campaign_map.png) are site-specific
+                           screenshots added directly here, not sourced from the game repo
 mockups/                   Design exploration (3 homepage directions) — reference only, not shipped
 ```
 

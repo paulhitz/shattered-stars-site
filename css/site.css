@@ -250,12 +250,9 @@ section.rule::before {
 .panel h2 { font-size: 15px; color: var(--title-accent); margin: 0 0 4px; }
 .panel .sub { font-size: 12px; color: var(--title-idle); opacity: 0.75; margin: 0 0 18px; }
 
-.cell-features { grid-column: span 7; }
-.cell-ships { grid-column: span 5; }
+.cell-features { grid-column: span 12; }
+.cell-ships { grid-column: span 12; }
 .cell-stats { grid-column: span 12; }
-@media (max-width: 800px) {
-  .cell-features, .cell-ships, .cell-stats { grid-column: span 12; }
-}
 
 .feature-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 11px 20px; }
 .feature-list li { font-size: 13.5px; padding-left: 16px; position: relative; }
@@ -264,10 +261,10 @@ section.rule::before {
   .feature-list { grid-template-columns: 1fr; }
 }
 
-.ships-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; }
-.ship { text-align: center; }
-.ship img { width: 76px; height: 76px; object-fit: contain; }
-.ship span { display: block; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 0.1em; margin-top: 8px; text-transform: uppercase; }
+.ships-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; }
+.ship { text-align: center; flex: 1 1 240px; max-width: 380px; min-width: 200px; }
+.ship img { display: block; width: 100%; height: auto; }
+.ship span { display: block; font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase; }
 
 .stat-strip { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; text-align: center; }
 .stat-strip .stat b { display: block; font-family: 'Orbitron', sans-serif; font-size: 24px; color: var(--title-hover); }

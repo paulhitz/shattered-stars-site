@@ -305,15 +305,6 @@ section.rule::before {
 .page-panel ul, .page-panel ol { margin: 0 0 14px; padding-left: 22px; font-size: 15px; }
 .page-panel li { margin-bottom: 6px; }
 .effective-date { font-size: 13px; opacity: 0.75; margin: 0 0 24px; }
-.placeholder-flag {
-  display: inline-block;
-  background: rgba(95, 208, 238, 0.14);
-  border: 1px dashed var(--title-accent);
-  color: var(--title-hover);
-  padding: 1px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-}
 
 /* How To Play sections reuse the game's own image treatment */
 .htp-section { margin-bottom: 8px; }

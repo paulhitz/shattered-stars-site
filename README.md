@@ -22,10 +22,8 @@ privacy policy and a support contact before a submission can be approved. This s
 
 ## Before submitting to an app store
 
-One placeholder still needs a real value — search the repo for it:
-
-- **Support email** — `support@shattered-stars.example` appears in `privacy.html`,
-  `support.html`, and `terms.html`. Replace with a real, monitored address.
+- **Support email** — filled in: `tasters.tensor.6j@icloud.com` (an iCloud Hide My
+  Email relay) appears in `privacy.html`, `support.html`, and `terms.html`.
 
 (The Terms of Use governing-law clause is filled in — Ireland.)
 

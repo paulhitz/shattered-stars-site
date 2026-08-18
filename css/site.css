@@ -10,6 +10,14 @@
   src: url('../fonts/orbitron-latin.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/exo2-latin-400.woff2') format('woff2');
+}
+
 :root {
   --title-idle: #c8d8e4;
   --title-hover: #eaf7ff;
@@ -128,12 +136,14 @@ img { max-width: 100%; }
 .hero-tagline {
   position: relative;
   z-index: 2;
-  font-family: system-ui, sans-serif;
+  font-family: 'Exo 2', system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--title-hover);
   font-size: clamp(14px, 2vw, 19px);
   text-align: center;
   max-width: 620px;
-  margin: 0 0 28px;
+  margin: 22px 0 0;
   text-shadow: 0 2px 12px rgba(0,0,0,0.8);
   padding: 0 16px;
 }
@@ -271,6 +281,81 @@ section.rule::before {
 .stat-strip .stat span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--title-idle); opacity: 0.8; }
 
 .cta-row { text-align: center; margin: 8px 0 8px; }
+
+/* ─────────────────────────────────────────────────────────
+   App Store badge, store panel, and screenshot strip.
+   The badge is Apple's trademarked Marketing Tools asset
+   (images/app-store-badge.svg) — render it unmodified, no
+   recolouring/filters, keep it >=40px tall with clear space
+   on all sides. It cannot be a .hex-tag (that shape/fill is
+   this site's own button style, not Apple's asset).
+   ───────────────────────────────────────────────────────── */
+.appstore-badge {
+  display: inline-block;
+  line-height: 0;
+  padding: 6px; /* clear space around the badge */
+  transition: transform 0.2s ease;
+}
+.appstore-badge img { height: 54px; width: auto; display: block; }
+.appstore-badge:hover { transform: scale(1.03); }
+
+.hero-cta {
+  position: relative; /* clears .hero::after, same as .hero-tagline/.hero-nav */
+  z-index: 2;
+  margin: 0 0 22px;
+}
+
+.store-panel {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 34px);
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.store-icon {
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+  border: 1px solid var(--title-grid);
+  flex: 0 0 auto;
+}
+.store-panel-body { flex: 1 1 320px; }
+.store-panel-body h2 { margin: 0 0 8px; }
+.store-panel-body p { margin: 0 0 14px; font-size: 14.5px; }
+.store-facts {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--title-idle);
+  opacity: 0.85;
+}
+
+.shots-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 44px;
+  scroll-snap-type: x mandatory;
+}
+.shots-strip img {
+  height: 380px;
+  width: auto;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--title-grid);
+  scroll-snap-align: start;
+}
+@media (max-width: 600px) {
+  .shots-strip img { height: 300px; }
+}
 
 /* ─────────────────────────────────────────────────────────
    Sub-page reading content (Privacy, Terms, Support, Credits,

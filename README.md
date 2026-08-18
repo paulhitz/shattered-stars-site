@@ -10,26 +10,26 @@ project site under the account automatically.
 
 ## Why this exists
 
-App store review (Apple App Store, Google Play) requires publicly reachable URLs for a
-privacy policy and a support contact before a submission can be approved. This site provides:
+Shattered Stars is released on the Apple App Store:
+[apps.apple.com/app/id6796014971](https://apps.apple.com/app/id6796014971). App store review
+required publicly reachable URLs for a privacy policy and a support contact before the
+submission was approved, and this site continues to serve as the app's live marketing,
+privacy, and support presence:
 
-- `index.html` — landing page
+- `index.html` — landing page, with an App Store badge, app icon, and screenshot strip
 - `how-to-play.html` — how the game is played (mirrors the in-game How To Play screen)
-- `privacy.html` — privacy policy (**required for app store submission**)
-- `support.html` — support / contact (**required for app store submission**)
+- `privacy.html` — privacy policy
+- `support.html` — support / contact, with an iOS-focused FAQ
 - `terms.html` — terms of use
 - `credits.html` — third-party asset attribution
 
-## Before submitting to an app store
-
-- **Support email** — filled in: `tasters.tensor.6j@icloud.com` (an iCloud Hide My
-  Email relay) appears in `privacy.html`, `support.html`, and `terms.html`.
-
-(The Terms of Use governing-law clause is filled in — Ireland.)
+The former web build (`shattered-stars.vercel.app`) is retired. Every page links to the App
+Store listing instead — update `https://apps.apple.com/app/id6796014971` in all 6 pages'
+nav plus the CTAs if the app ever changes its App Store ID.
 
 Both Apple's "Data Not Collected" privacy label and Google Play's "No data collected" Data
 safety declaration match what `privacy.html` describes — the game has no accounts, no
-analytics, and no third-party trackers. Fill in the store forms consistently with that page.
+analytics, and no third-party trackers.
 
 ## Structure
 
@@ -46,6 +46,11 @@ favicon.ico
 images/                    Wordmark, unit art, and How To Play screenshots copied from the
                            game's public/images; a few (e.g. campaign_map.png) are site-specific
                            screenshots added directly here, not sourced from the game repo
+images/app-store-badge.svg  Apple's official "Download on the App Store" badge (Marketing
+                           Tools, black/en-us). Trademarked asset — do not recolour, add
+                           filters/glow, or otherwise restyle it; only resize proportionally.
+images/app-icon.jpg        512x512 App Store app icon
+images/screenshots/        App Store screenshots (iPhone set), resized/recompressed for web
 mockups/                   Design exploration (3 homepage directions) — reference only, not shipped
 ```
 

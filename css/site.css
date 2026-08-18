@@ -337,24 +337,96 @@ section.rule::before {
   opacity: 0.85;
 }
 
+.shots-heading {
+  font-size: 15px;
+  color: var(--title-accent);
+  margin: 0 0 4px;
+  text-align: center;
+}
+.shots-sub {
+  font-size: 12px;
+  color: var(--title-idle);
+  opacity: 0.75;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
 .shots-strip {
   display: flex;
-  gap: 16px;
+  align-items: flex-start;
+  gap: 26px;
   overflow-x: auto;
-  padding-bottom: 12px;
-  margin-bottom: 44px;
+  padding: 4px 28px 16px;
+  margin: 0 -28px 44px;
   scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
 }
-.shots-strip img {
-  height: 380px;
-  width: auto;
+.shots-strip::-webkit-scrollbar { display: none; }
+
+/* Each screenshot in its own CSS-only "phone" — a dark chassis frame
+   with rounded corners and side buttons, rather than a bare image.
+   No device-specific art; a light, generic silhouette. */
+.shot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   flex: 0 0 auto;
-  border-radius: 10px;
-  border: 1px solid var(--title-grid);
+  margin: 0;
   scroll-snap-align: start;
 }
+.shot-frame {
+  position: relative;
+  padding: 9px;
+  background: linear-gradient(155deg, #22262f, #050608 65%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 32px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.shot-frame img {
+  display: block;
+  height: 380px;
+  width: auto;
+  border-radius: 23px;
+}
+/* power button */
+.shot-frame::before {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 88px;
+  width: 3px;
+  height: 46px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+/* volume rocker (two pills via a repeated box-shadow) */
+.shot-frame::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 66px;
+  width: 3px;
+  height: 30px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 44px 0 0 rgba(255, 255, 255, 0.14);
+}
+.shot-card figcaption {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--title-idle);
+  opacity: 0.85;
+  max-width: 170px;
+}
 @media (max-width: 600px) {
-  .shots-strip img { height: 300px; }
+  .shot-frame img { height: 300px; }
 }
 
 /* ─────────────────────────────────────────────────────────
